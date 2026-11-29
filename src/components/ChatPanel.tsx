@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
 import { useChat } from '../hooks/useChat';
 import { sendMessage } from '../lib/chat';
 import { askNotificationPermission } from '../lib/notifications';
+import { useAuth } from '../context/AuthContext';
 
 type Props = {
   eventId: number;
@@ -12,6 +14,7 @@ type Props = {
 export default function ChatPanel({ eventId, eventTitle }: Props) {
   const [messages, status] = useChat(eventId, eventTitle);
   const [text, setText] = useState('');
+  const { user } = useAuth(); // Получаем данные пользователя
 
   useEffect(() => {
     askNotificationPermission();
@@ -28,21 +31,32 @@ export default function ChatPanel({ eventId, eventTitle }: Props) {
     <View style={styles.container}>
       <Text style={styles.heading}>Live chat</Text>
       
-      <TextInput
-        style={styles.input}
-        placeholder="Write a message"
-        value={text}
-        onChangeText={setText}
-        maxLength={200}
-      />
-      
-      <Pressable
-        onPress={handleSend}
-        disabled={!text.trim()}
-        style={[styles.button, !text.trim() && styles.buttonDisabled]}
-      >
-        <Text style={styles.buttonText}>Send</Text>
-      </Pressable>
+      {!user ? (
+        <Pressable 
+          onPress={() => router.push('/login')} 
+          style={[styles.button, { backgroundColor: '#1d4ed8' }]}
+        >
+          <Text style={styles.buttonText}>Sign in to chat</Text>
+        </Pressable>
+      ) : (
+        <>
+          <TextInput
+            style={styles.input}
+            placeholder="Write a message"
+            value={text}
+            onChangeText={setText}
+            maxLength={200}
+          />
+          
+          <Pressable
+            onPress={handleSend}
+            disabled={!text.trim()}
+            style={[styles.button, !text.trim() && styles.buttonDisabled]}
+          >
+            <Text style={styles.buttonText}>Send</Text>
+          </Pressable>
+        </>
+      )}
 
       {status === 'connecting' && <Text style={styles.status}>Connecting</Text>}
       {status === 'error' && <Text style={styles.statusError}>Chat unavailable</Text>}
