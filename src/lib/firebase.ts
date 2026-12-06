@@ -4,13 +4,11 @@ import { initializeAuth } from 'firebase/auth';
 import { persistence } from './authPersistence';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDJeF5iR6DS2HpHCIsbSRAEjIF6WzOzjzA",
-  authDomain: "iwamad-chat-ba695.firebaseapp.com",
-  databaseURL: "https://iwamad-chat-ba695-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "iwamad-chat-ba695",
-  storageBucket: "iwamad-chat-ba695.firebasestorage.app",
-  messagingSenderId: "1010105840211",
-  appId: "1:1010105840211:web:39a3c8d97274f8980a0ca6"
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
 export const app = initializeApp(firebaseConfig);
