@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, ScrollView } from "react-native";
 import { useEvents } from "../../src/hooks/useEvents";
 import ChatPanel from "../../src/components/ChatPanel";
 import HolidayNote from "../../src/components/HolidayNote";
@@ -43,7 +43,11 @@ export default function EventDetailScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView 
+      style={styles.container} 
+      keyboardShouldPersistTaps="handled" 
+      contentContainerStyle={{ paddingBottom: 40 }}
+    >
       <Stack.Screen options={{ title: event.title }} />
       <Text style={styles.title}>{event.title}</Text>
       <Text style={styles.meta}>{event.date}</Text>
@@ -51,12 +55,12 @@ export default function EventDetailScreen() {
       <Text style={styles.meta}>{event.place}</Text>
       <Text style={styles.meta}>Seats: {event.seats}</Text>
       <ChatPanel eventId={event.id} eventTitle={event.title} />
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#ffffff", paddingHorizontal: 16, paddingTop: 100, paddingBottom: 16 },
+  container: { flex: 1, backgroundColor: "#ffffff", paddingHorizontal: 16, paddingTop: 100 },
   title: { fontSize: 24, fontWeight: "bold", marginBottom: 16 },
   meta: { fontSize: 16, color: "#4b5563", marginBottom: 4 },
   center: { textAlign: "center", marginTop: 16, color: "#4b5563" },
