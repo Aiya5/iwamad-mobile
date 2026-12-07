@@ -23,7 +23,6 @@ export const EventRow = memo(function EventRow({
   onToggleSaved,
   saved,
 }: EventRowProps) {
-  console.log('renderEventRow', event.id); // <--- ЛОГ ДЛЯ ЗАМЕРА (потом удалим)
 
   return (
     <Animated.View
