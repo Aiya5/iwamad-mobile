@@ -10,8 +10,13 @@ import {
   View,
 } from "react-native";
 import { useEvents } from "../../src/hooks/useEvents";
-import EventRow from "../../src/components/EventRow";
+import { EventRow } from "../../src/components/EventRow";
 import { useSavedIds } from "../../src/hooks/useSavedIds";
+
+// 1. Вынесли функцию наружу, чтобы она не пересоздавалась при каждом рендере
+function openEvent(id: number) {
+  router.push(`/events/${id}`);
+}
 
 export default function EventsScreen() {
   const { data, isPending, isError, error, refetch, isRefetching } = useEvents();
@@ -60,8 +65,9 @@ export default function EventsScreen() {
           renderItem={({ item }) => (
             <EventRow
               event={item}
-              onPress={() => router.push(`/events/${item.id}`)}
-              onToggleSaved={() => toggleSaved(item.id)}
+              // 2. Передаем функции напрямую (без стрелочных функций внутри)
+              onOpen={openEvent}
+              onToggleSaved={toggleSaved}
               saved={savedIds.includes(item.id)}
             />
           )}

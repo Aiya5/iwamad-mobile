@@ -6,21 +6,25 @@ import Animated, {
   LinearTransition,
   ZoomIn,
 } from "react-native-reanimated";
+import { memo } from "react"; // <--- ДОБАВЛЕНО
 import type { CampusEvent } from "../data/events";
 
 type EventRowProps = {
   event: CampusEvent;
-  onPress: () => void;
-  onToggleSaved: () => void;
   saved: boolean;
+  onOpen: (id: number) => void; // <--- ИЗМЕНЕНО (было onPress)
+  onToggleSaved: (id: number) => void;
 };
 
-export default function EventRow({
+// <--- ДОБАВЛЕНО: обернули в memo и добавили console.log для замера
+export const EventRow = memo(function EventRow({
   event,
-  onPress,
+  onOpen,
   onToggleSaved,
   saved,
 }: EventRowProps) {
+  console.log('renderEventRow', event.id); // <--- ЛОГ ДЛЯ ЗАМЕРА (потом удалим)
+
   return (
     <Animated.View
       entering={FadeIn}
@@ -33,7 +37,7 @@ export default function EventRow({
         renderRightActions={(_progress, _translation, swipeable) => (
           <Pressable
             onPress={() => {
-              onToggleSaved();
+              onToggleSaved(event.id); // <--- ИЗМЕНЕНО (передаем id)
               swipeable.close();
             }}
             style={styles.action}
@@ -45,8 +49,8 @@ export default function EventRow({
         )}
       >
         <Pressable
-          onPress={onPress}
-          onLongPress={onToggleSaved}
+          onPress={() => onOpen(event.id)} // <--- ИЗМЕНЕНО (передаем id)
+          onLongPress={() => onToggleSaved(event.id)} // <--- ИЗМЕНЕНО (передаем id)
           style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
         >
           <Text style={styles.title}>{event.title}</Text>
@@ -62,7 +66,7 @@ export default function EventRow({
       </Swipeable>
     </Animated.View>
   );
-}
+}); // <--- ЗАКРЫВАЮЩАЯ СКОБКА ДЛЯ MEMO
 
 const styles = StyleSheet.create({
   card: {
